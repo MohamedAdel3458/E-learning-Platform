@@ -1,0 +1,23 @@
+﻿@model E_leaning_Platform.VeiwModels.LoginViewModel
+
+<h2>Login</h2>
+<br />
+<form asp-action="Login" method="post">
+
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" />
+    </div>
+    <br />
+    <div>
+        <label>Password</label>
+        <input asp-for="Password" type="password" />
+    </div>
+    <br />
+    <a href="Account/ChangePassword">Reset Password</a>
+    <br /><br />
+    <button type="submit">Login</button>
+
+</form>
+
+<div asp-validation-summary="All"></div>

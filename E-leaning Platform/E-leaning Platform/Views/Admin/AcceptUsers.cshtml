@@ -1,0 +1,63 @@
+﻿@model IEnumerable<E_leaning_Platform.Models.User>
+
+@{
+    ViewData["Title"] = "Pending Approvals";
+    Layout = "_Test2Layout";
+}
+
+<div class="container mt-4">
+    <h2>Pending Approvals (Admins & Instructors)</h2>
+    <hr />
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">No pending users waiting for approval.</div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Requested Role</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        <td>@user.FullName</td>
+                        <td>@user.Email</td>
+                        <td>
+                            @if (user.Role == E_leaning_Platform.Enums.UserRole.Admin)
+                            {
+                                <span class="badge bg-danger">Admin</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-primary">Instructor</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <form asp-action="AcceptUsers" method="post">
+                                    <input type="hidden" name="id" value="@user.Id" />
+                                    <input type="hidden" name="stutas" value="0" />
+                                    <button type="submit" class="btn btn-sm btn-success">Accept</button>
+                                </form>
+
+                                <form asp-action="AcceptUsers" method="post">
+                                    <input type="hidden" name="id" value="@user.Id" />
+                                    <input type="hidden" name="stutas" value="2" />
+                                    <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

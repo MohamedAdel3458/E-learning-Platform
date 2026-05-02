@@ -1,0 +1,89 @@
+﻿@model E_leaning_Platform.VeiwModels.RegisterViewModel
+
+<h2>Register</h2>
+<br />
+<form asp-action="Register" method="post">
+
+    <div>
+        <label>Name</label>
+        <input asp-for="Name" />
+    </div>
+    <br />
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" />
+    </div>
+    <br />
+    <div>
+        <label>Password</label>
+        <input asp-for="Password" type="password" />
+    </div>
+    <br />
+    <div>
+        <label>Confirm Password</label>
+        <input asp-for="ConfirmPassword" type="password" />
+    </div>
+    <br />
+    <div>
+        <label>Role</label>
+        <select asp-for="Role" id="roleSelect">
+            <option value="">-- Select Role --</option>
+            <option value="0">Student</option>
+            <option value="1">Instructor</option>
+            <option value="2">Admin</option>
+        </select>
+    </div>
+    <br />
+    <div id="studentFields" style="display:none;">
+        <h4>Student Info</h4>
+        <br />
+        <div>
+            <label>University</label>
+            <input asp-for="University" />
+        </div>
+        <br />
+        <div>
+            <label>College</label>
+            <input asp-for="College" />
+        </div>
+        <br />
+        <div>
+            <label>Academic Year</label>
+            <input asp-for="AcademicYear" type="number" />
+        </div>
+    </div>
+    <br />
+    <div id="instructorFields" style="display:none;">
+        <h4>Instructor Info</h4>
+
+        <div>
+            <label>Specialization</label>
+            <input name="Specialization" />
+        </div>
+    </div>
+    <br />
+    <button type="submit">Register</button>
+
+</form>
+
+<div asp-validation-summary="All"></div>
+
+<script>
+    const roleSelect = document.getElementById("roleSelect");
+    const studentFields = document.getElementById("studentFields");
+    const instructorFields = document.getElementById("instructorFields");
+
+    function toggleFields() {
+        studentFields.style.display = "none";
+        instructorFields.style.display = "none";
+
+        if (roleSelect.value == "0") {
+            studentFields.style.display = "block";
+        }
+        else if (roleSelect.value == "1") {
+            instructorFields.style.display = "block";
+        }
+    }
+
+    roleSelect.addEventListener("change", toggleFields);
+</script>

@@ -1,0 +1,30 @@
+﻿@model E_leaning_Platform.Models.User
+
+@{
+    ViewData["Title"] = "User Details";
+    Layout = "_Test2Layout";
+}
+
+<div class="container mt-4">
+    <h2>User Details</h2>
+    <hr />
+
+    <div class="card shadow-sm" style="max-width: 500px;">
+        <div class="card-header bg-primary text-white">
+            User Data: @Model.FullName
+        </div>
+        <div class="card-body">
+            <p><strong>ID:</strong> @Model.Id</p>
+            <p><strong>Name:</strong> @Model.FullName</p>
+            <p><strong>Email:</strong> @Model.Email</p>
+            <p><strong>Role:</strong> @Model.Role</p>
+            <p>
+                <strong>Status:</strong>
+                @(Model.IsBanned ? "Banned from system" : "Active account")
+            </p>
+        </div>
+        <div class="card-footer text-center">
+            <a asp-action="GetAll" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>
